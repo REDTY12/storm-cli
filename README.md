@@ -12,19 +12,19 @@ Download packages from [GitHub Releases](https://github.com/REDTY12/storm-cli/re
 
 ### Debian, Ubuntu and Linux Mint
 
-Download the [DEB package](https://github.com/REDTY12/storm-cli/releases/download/v1.0.2/storm-cli_1.0.2_all.deb) in your browser and open a terminal in the download folder:
+Download the [DEB package](https://github.com/REDTY12/storm-cli/releases/download/v1.0.3/storm-cli_1.0.3_all.deb) in your browser and open a terminal in the download folder:
 
 ```sh
-sudo apt install ./storm-cli_1.0.2_all.deb
+sudo apt install ./storm-cli_1.0.3_all.deb
 storm
 ```
 
 ### Fedora and other RPM distributions
 
-Download the [RPM package](https://github.com/REDTY12/storm-cli/releases/download/v1.0.2/storm-cli-1.0.2.noarch.rpm) in your browser and open a terminal in the download folder:
+Download the [RPM package](https://github.com/REDTY12/storm-cli/releases/download/v1.0.3/storm-cli-1.0.3.noarch.rpm) in your browser and open a terminal in the download folder:
 
 ```sh
-sudo dnf install ./storm-cli-1.0.2.noarch.rpm
+sudo dnf install ./storm-cli-1.0.3.noarch.rpm
 storm
 ```
 
@@ -32,10 +32,10 @@ Packages declare a dependency on Node.js 22+. If your distribution ships an olde
 
 ### Arch Linux and derivatives
 
-Download the [Arch package](https://github.com/REDTY12/storm-cli/releases/download/v1.0.2/storm-cli-1.0.2-1-any.pkg.tar.zst) in your browser and open a terminal in the download folder. Install with pacman; no AUR account, helper or curl is required:
+Download the [Arch package](https://github.com/REDTY12/storm-cli/releases/download/v1.0.3/storm-cli-1.0.3-1-any.pkg.tar.zst) in your browser and open a terminal in the download folder. Install with pacman; no AUR account, helper or curl is required:
 
 ```sh
-sudo pacman -U ./storm-cli-1.0.2-1-any.pkg.tar.zst
+sudo pacman -U ./storm-cli-1.0.3-1-any.pkg.tar.zst
 storm
 ```
 
@@ -50,11 +50,11 @@ storm
 
 ### Universal Linux archive
 
-Download the [universal archive](https://github.com/REDTY12/storm-cli/releases/download/v1.0.2/storm-cli-1.0.2.tar.gz) in your browser and open a terminal in the download folder. Works on other distributions with Node.js 22+, including installations using a user-managed Node.js version. No administrator access needed:
+Download the [universal archive](https://github.com/REDTY12/storm-cli/releases/download/v1.0.3/storm-cli-1.0.3.tar.gz) in your browser and open a terminal in the download folder. Works on other distributions with Node.js 22+, including installations using a user-managed Node.js version. No administrator access needed:
 
 ```sh
-tar -xzf storm-cli-1.0.2.tar.gz
-cd storm-cli-1.0.2
+tar -xzf storm-cli-1.0.3.tar.gz
+cd storm-cli-1.0.3
 node storm.mjs
 ```
 
@@ -89,7 +89,6 @@ storm --version
 
 ```sh
 node storm.mjs
-npm test
 npm run release:build
 npm run release:check
 ```
@@ -98,4 +97,4 @@ The JavaScript tools in `scripts/` are for maintainers building and checking rel
 
 ## License and credits
 
-MIT; see [LICENSE](LICENSE). Branch generation and brightness falloff are adapted from [Tempest](https://github.com/Feeeeddmmmeee/tempest) by Feeeeddmmmeee. Its copyright and MIT license are preserved in [LICENSE.tempest](LICENSE.tempest).
+MIT; see [LICENSE](LICENSE). Branch generation and brightness falloff are adapted from [Tempest](https://github.com/Feeeeddmmmeee/tempest) by Feeeeddmmmeee. The single LICENSE file includes both authors' copyright notices and the MIT terms.

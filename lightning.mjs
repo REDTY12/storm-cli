@@ -1,4 +1,4 @@
-// Branch geometry adapted from Feeeeddmmmeee/tempest (MIT); see LICENSE.tempest.
+// Branch geometry adapted from Feeeeddmmmeee/tempest (MIT); see LICENSE.
 const limit = (value, min, max) => Math.min(max, Math.max(min, value));
 
 export class Lightning {

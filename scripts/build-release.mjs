@@ -15,7 +15,7 @@ mkdirSync('packaging/aur', { recursive: true });
 rmSync('.release/source', { recursive: true, force: true });
 const name = `storm-cli-${version}`;
 const source = resolve('.release/source', name);
-const files = ['storm.mjs', 'lightning.mjs', 'package.json', 'README.md', 'LICENSE', 'LICENSE.tempest', 'man/storm.1', 'docs/preview.png'];
+const files = ['storm.mjs', 'lightning.mjs', 'package.json', 'README.md', 'LICENSE', 'man/storm.1', 'docs/preview.png'];
 for (const file of files) {
   const destination = resolve(source, file);
   mkdirSync(dirname(destination), { recursive: true });
@@ -44,7 +44,6 @@ const pkgbuild = [
   '  install -Dm644 lightning.mjs "$pkgdir/usr/share/storm-cli/lightning.mjs"',
   '  install -Dm644 package.json "$pkgdir/usr/share/storm-cli/package.json"',
   '  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/storm-cli/LICENSE"',
-  '  install -Dm644 LICENSE.tempest "$pkgdir/usr/share/licenses/storm-cli/LICENSE.tempest"',
   '  install -Dm644 README.md "$pkgdir/usr/share/doc/storm-cli/README.md"',
   '  install -Dm644 docs/preview.png "$pkgdir/usr/share/doc/storm-cli/docs/preview.png"',
   '  install -Dm644 man/storm.1 "$pkgdir/usr/share/man/man1/storm.1"',

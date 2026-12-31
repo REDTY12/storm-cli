@@ -24,12 +24,19 @@ function checkCommand(command, format) {
   const invalid = spawnSync(command, ['--wind', '99'], { encoding: 'utf8' });
   assert.equal(invalid.status, 1, invalid.stderr);
 }
+function checkLicense(path) {
+  const license = readFileSync(path, 'utf8');
+  for (const notice of ['Copyright (c) 2026 REDTY12', 'Copyright (c) 2026 Feeeeddmmmeee', 'Permission is hereby granted', 'THE SOFTWARE IS PROVIDED "AS IS"']) {
+    assert.ok(license.includes(notice), `Missing notice in ${path}: ${notice}`);
+  }
+}
 function checkInstallation(prefix, format) {
   const command = join(prefix, 'bin/storm');
   assert.ok(lstatSync(command).isSymbolicLink(), `${format}: command must directly link to the CLI`);
   assert.equal(readlinkSync(command), '../share/storm-cli/storm.mjs');
   checkCommand(command, format);
-  for (const file of ['LICENSE', 'LICENSE.tempest']) assert.ok(existsSync(join(prefix, 'share/licenses/storm-cli', file)));
+  checkLicense(join(prefix, 'share/licenses/storm-cli/LICENSE'));
+  assert.ok(!existsSync(join(prefix, 'share/licenses/storm-cli/LICENSE.tempest')));
   assert.ok(existsSync(join(prefix, 'share/man/man1/storm.1')));
   console.log(`PASS ${format}: version, help, plain frame, argument errors, permissions and licenses`);
 }
@@ -45,7 +52,8 @@ try {
   assert.ok(sourceFiles.every(file => !/\.(sh|py)$/.test(file)));
   assert.ok(!existsSync(join(archiveRoot, 'install.sh')));
   assert.ok(!existsSync(join(archiveRoot, 'bin/storm')));
-  for (const license of ['LICENSE', 'LICENSE.tempest']) assert.ok(existsSync(join(archiveRoot, license)));
+  checkLicense(join(archiveRoot, 'LICENSE'));
+  assert.ok(!existsSync(join(archiveRoot, 'LICENSE.tempest')));
   checkCommand(join(archiveRoot, 'storm.mjs'), 'universal archive');
   console.log('PASS universal archive: direct launch, no installer or shell/Python helpers');
 

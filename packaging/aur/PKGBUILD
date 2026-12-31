@@ -1,6 +1,6 @@
 # Maintainer: REDTY12 <154967456+REDTY12@users.noreply.github.com>
 pkgname=storm-cli
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc='ASCII rain and branching lightning in your terminal'
 arch=('any')
@@ -8,8 +8,8 @@ url='https://github.com/REDTY12/storm-cli'
 license=('MIT')
 depends=('nodejs>=22')
 options=('!debug' '!strip')
-source=("https://github.com/REDTY12/storm-cli/releases/download/v1.0.2/storm-cli-1.0.2.tar.gz")
-sha256sums=('8dd91c4786ce56cff9b543ba2884d62b41d95bbcd1835b0a58b0f1b8908217f0')
+source=("https://github.com/REDTY12/storm-cli/releases/download/v1.0.3/storm-cli-1.0.3.tar.gz")
+sha256sums=('32007bba0289fae239be10deb3320e940c15b1935379c3303aa902c22805e18c')
 
 check() {
   cd "$srcdir/$pkgname-$pkgver"
@@ -23,7 +23,6 @@ package() {
   install -Dm644 lightning.mjs "$pkgdir/usr/share/storm-cli/lightning.mjs"
   install -Dm644 package.json "$pkgdir/usr/share/storm-cli/package.json"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/storm-cli/LICENSE"
-  install -Dm644 LICENSE.tempest "$pkgdir/usr/share/licenses/storm-cli/LICENSE.tempest"
   install -Dm644 README.md "$pkgdir/usr/share/doc/storm-cli/README.md"
   install -Dm644 docs/preview.png "$pkgdir/usr/share/doc/storm-cli/docs/preview.png"
   install -Dm644 man/storm.1 "$pkgdir/usr/share/man/man1/storm.1"

@@ -41,8 +41,6 @@ contents:
     dst: /usr/share/storm-cli/package.json
   - src: LICENSE
     dst: /usr/share/licenses/storm-cli/LICENSE
-  - src: LICENSE.tempest
-    dst: /usr/share/licenses/storm-cli/LICENSE.tempest
   - src: README.md
     dst: /usr/share/doc/storm-cli/README.md
   - src: docs/preview.png

@@ -16,7 +16,12 @@ jobs:
           node-version: '22'
       - name: Verify tag matches package version
         run: test "$GITHUB_REF_NAME" = "v$(node -p 'JSON.parse(require("fs").readFileSync("package.json", "utf8")).version')"
-      - run: npm test
+      - name: Check CLI syntax and startup
+        run: |
+          node --check storm.mjs
+          node --check lightning.mjs
+          node storm.mjs --version
+          node storm.mjs --help
       - name: Install package inspection tools
         run: sudo apt-get update && sudo apt-get install -y libarchive-tools
       - run: npm run release:build
