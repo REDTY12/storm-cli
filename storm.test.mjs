@@ -2,9 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
 import { parseArgs, Weather } from './storm.mjs';
 
 const cli = fileURLToPath(new URL('./storm.mjs', import.meta.url));
+const expectedVersion = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version;
 
 test('presets and explicit values work regardless of argument order', () => {
   assert.equal(parseArgs([]).mode, 'storm');
@@ -94,7 +96,7 @@ test('CLI pipes one plain frame, prints help and exits 1 on bad input', () => {
   assert.match(help.stdout, /Usage:/);
   const version = spawnSync(process.execPath, [cli, '--version'], { encoding: 'utf8' });
   assert.equal(version.status, 0, version.stderr);
-  assert.match(version.stdout, /^1\.0\.0\n$/);
+  assert.equal(version.stdout, expectedVersion + '\n');
   const invalid = spawnSync(process.execPath, [cli, '--wind', '99'], { encoding: 'utf8' });
   assert.equal(invalid.status, 1);
   assert.match(invalid.stderr, /Invalid value/);

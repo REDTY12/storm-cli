@@ -1,6 +1,6 @@
 {
   "name": "storm-cli",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "ASCII rain and storms in your terminal, with no dependencies.",

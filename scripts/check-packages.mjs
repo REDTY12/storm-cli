@@ -57,6 +57,15 @@ try {
   const rpmRoot = join(temporary, 'rpm-root');
   extract(resolve('dist', `storm-cli-${version}.noarch.rpm`), rpmRoot);
   checkInstallation(join(rpmRoot, 'usr'), 'RPM package');
+  const archArchive = resolve('dist', `storm-cli-${version}-1-any.pkg.tar.zst`);
+  const archRoot = join(temporary, 'arch-root');
+  extract(archArchive, archRoot);
+  const pkginfo = readFileSync(join(archRoot, '.PKGINFO'), 'utf8');
+  assert.match(pkginfo, /^pkgname = storm-cli$/m);
+  assert.ok(pkginfo.includes(`pkgver = ${version}-1`));
+  assert.match(pkginfo, /^arch = any$/m);
+  assert.match(pkginfo, /^depend = nodejs>=22$/m);
+  checkInstallation(join(archRoot, 'usr'), 'Arch pacman package');
   console.log('PASS release checksums and Debian architecture/dependency metadata');
 } finally {
   rmSync(temporary, { recursive: true, force: true });

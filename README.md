@@ -13,14 +13,14 @@ Download packages from [GitHub Releases](https://github.com/REDTY12/storm-cli/re
 ### Debian, Ubuntu and Linux Mint
 
 ```sh
-sudo apt install ./storm-cli_1.0.0_all.deb
+sudo apt install ./storm-cli_1.0.1_all.deb
 storm
 ```
 
 ### Fedora and other RPM distributions
 
 ```sh
-sudo dnf install ./storm-cli-1.0.0.noarch.rpm
+sudo dnf install ./storm-cli-1.0.1.noarch.rpm
 storm
 ```
 
@@ -28,7 +28,15 @@ Packages declare a dependency on Node.js 22+. If your distribution ships an olde
 
 ### Arch Linux and derivatives
 
-The PKGBUILD and `.SRCINFO` are included in every release. Build locally:
+Install the ready-made package with pacman; no AUR account or helper is required:
+
+```sh
+curl -fLO https://github.com/REDTY12/storm-cli/releases/download/v1.0.1/storm-cli-1.0.1-1-any.pkg.tar.zst
+sudo pacman -U ./storm-cli-1.0.1-1-any.pkg.tar.zst
+storm
+```
+
+The PKGBUILD and `.SRCINFO` are also included for building locally:
 
 ```sh
 git clone https://github.com/REDTY12/storm-cli.git
@@ -42,8 +50,8 @@ storm
 Works on other distributions with Node.js 22+, including installations using a user-managed Node.js version. No administrator access needed:
 
 ```sh
-tar -xzf storm-cli-1.0.0.tar.gz
-cd storm-cli-1.0.0
+tar -xzf storm-cli-1.0.1.tar.gz
+cd storm-cli-1.0.1
 sh install.sh --prefix "$HOME/.local"
 "$HOME/.local/bin/storm"
 ```
@@ -82,7 +90,7 @@ npm run release:build
 npm run release:check
 ```
 
-Packaging requires Linux, GNU tar and libarchive's `bsdtar`. The builder downloads a pinned, SHA-256-verified nFPM binary for creating DEB/RPM packages. It creates release archives, packages, checksums and AUR metadata in `dist/` and `packaging/aur/`. Package checks extract all formats and exercise the installed command in a temporary prefix. Tags named `vX.Y.Z` trigger the GitHub release workflow.
+Packaging requires Linux, GNU tar and libarchive's `bsdtar`. The builder downloads a pinned, SHA-256-verified nFPM binary for creating Arch/DEB/RPM packages. It creates release archives, packages, checksums and AUR metadata in `dist/` and `packaging/aur/`. Package checks extract all formats and exercise the installed command in a temporary prefix. Tags named `vX.Y.Z` trigger the GitHub release workflow.
 
 ## License and credits
 

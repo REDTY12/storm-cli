@@ -1,3 +1,8 @@
+# 1.0.1
+
+- Add a ready-to-install Arch Linux package for `pacman -U`, without an AUR account.
+- Build and verify the Arch package alongside DEB/RPM packages in each release.
+
 # 1.0.0
 
 - ASCII rain, gusts and branching lightning without an on-screen overlay.

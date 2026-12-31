@@ -16,6 +16,12 @@ overrides:
   rpm:
     depends:
       - nodejs >= 22
+  archlinux:
+    depends:
+      - nodejs>=22
+archlinux:
+  arch: any
+  packager: REDTY12 <154967456+REDTY12@users.noreply.github.com>
 deb:
   compression: gzip
 rpm:

@@ -55,9 +55,9 @@ archive(resolve('packaging'), 'aur', resolve('dist', `${name}-aur.tar.gz`));
 
 execFileSync('sh', ['install.sh', '--prefix', '/usr', '--destdir', resolve('.release/root')], { stdio: 'inherit' });
 const nfpm = await ensureNfpm();
-for (const [packager, filename] of [['deb', `storm-cli_${version}_all.deb`], ['rpm', `${name}.noarch.rpm`]]) {
+for (const [packager, filename] of [['deb', `storm-cli_${version}_all.deb`], ['rpm', `${name}.noarch.rpm`], ['archlinux', `${name}-1-any.pkg.tar.zst`]]) {
   execFileSync(nfpm, ['package', '--config', 'packaging/nfpm.yaml', '--packager', packager, '--target', resolve('dist', filename)], { stdio: 'inherit' });
 }
-const artifacts = [`${name}.tar.gz`, `${name}-aur.tar.gz`, `storm-cli_${version}_all.deb`, `${name}.noarch.rpm`].sort();
+const artifacts = [`${name}.tar.gz`, `${name}-aur.tar.gz`, `storm-cli_${version}_all.deb`, `${name}.noarch.rpm`, `${name}-1-any.pkg.tar.zst`].sort();
 writeFileSync('dist/SHA256SUMS', artifacts.map(file => `${createHash('sha256').update(readFileSync(resolve('dist', file))).digest('hex')}  ${file}\n`).join(''));
 console.log(`Built ${artifacts.length} artifacts for storm-cli ${version}.`);
