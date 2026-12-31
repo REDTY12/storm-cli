@@ -12,12 +12,16 @@ Download packages from [GitHub Releases](https://github.com/REDTY12/storm-cli/re
 
 ### Debian, Ubuntu and Linux Mint
 
+Download the [DEB package](https://github.com/REDTY12/storm-cli/releases/download/v1.0.1/storm-cli_1.0.1_all.deb) in your browser and open a terminal in the download folder:
+
 ```sh
 sudo apt install ./storm-cli_1.0.1_all.deb
 storm
 ```
 
 ### Fedora and other RPM distributions
+
+Download the [RPM package](https://github.com/REDTY12/storm-cli/releases/download/v1.0.1/storm-cli-1.0.1.noarch.rpm) in your browser and open a terminal in the download folder:
 
 ```sh
 sudo dnf install ./storm-cli-1.0.1.noarch.rpm
@@ -28,10 +32,9 @@ Packages declare a dependency on Node.js 22+. If your distribution ships an olde
 
 ### Arch Linux and derivatives
 
-Install the ready-made package with pacman; no AUR account or helper is required:
+Download the [Arch package](https://github.com/REDTY12/storm-cli/releases/download/v1.0.1/storm-cli-1.0.1-1-any.pkg.tar.zst) in your browser and open a terminal in the download folder. Install with pacman; no AUR account, helper or curl is required:
 
 ```sh
-curl -fLO https://github.com/REDTY12/storm-cli/releases/download/v1.0.1/storm-cli-1.0.1-1-any.pkg.tar.zst
 sudo pacman -U ./storm-cli-1.0.1-1-any.pkg.tar.zst
 storm
 ```
@@ -47,7 +50,7 @@ storm
 
 ### Universal Linux installation
 
-Works on other distributions with Node.js 22+, including installations using a user-managed Node.js version. No administrator access needed:
+Download the [universal archive](https://github.com/REDTY12/storm-cli/releases/download/v1.0.1/storm-cli-1.0.1.tar.gz) in your browser and open a terminal in the download folder. Works on other distributions with Node.js 22+, including installations using a user-managed Node.js version. No administrator access needed:
 
 ```sh
 tar -xzf storm-cli-1.0.1.tar.gz
@@ -59,6 +62,8 @@ sh install.sh --prefix "$HOME/.local"
 Add `$HOME/.local/bin` to your `PATH` to run `storm` directly. For a system installation use `sudo sh install.sh --prefix /usr/local`.
 
 Release files include `SHA256SUMS`. After downloading it alongside your package, verify with `sha256sum --ignore-missing --check SHA256SUMS`.
+
+Packages installed through a package manager can be removed with `sudo pacman -R storm-cli`, `sudo apt remove storm-cli` or `sudo dnf remove storm-cli`, respectively.
 
 ## Use
 

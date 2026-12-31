@@ -3,5 +3,10 @@ node_modules/
 dist/
 .release/
 .serena/
-TRACKER.md
 *.pkg.tar.zst
+
+# Keep the README and Markdown license files; other Markdown stays local.
+*.md
+!README.md
+!LICENSE*.md
+!MIT*.md
