@@ -28,15 +28,16 @@ rpm:
   arch: noarch
   compression: gzip
 contents:
-  - src: .release/root/usr/bin/storm
+  - src: ../share/storm-cli/storm.mjs
     dst: /usr/bin/storm
+    type: symlink
+  - src: storm.mjs
+    dst: /usr/share/storm-cli/storm.mjs
     file_info:
       mode: 0755
-  - src: .release/root/usr/share/storm-cli/storm.mjs
-    dst: /usr/share/storm-cli/storm.mjs
-  - src: .release/root/usr/share/storm-cli/lightning.mjs
+  - src: lightning.mjs
     dst: /usr/share/storm-cli/lightning.mjs
-  - src: .release/root/usr/share/storm-cli/package.json
+  - src: package.json
     dst: /usr/share/storm-cli/package.json
   - src: LICENSE
     dst: /usr/share/licenses/storm-cli/LICENSE

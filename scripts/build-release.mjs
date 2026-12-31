@@ -13,15 +13,14 @@ process.env.STORM_VERSION = version;
 mkdirSync('dist', { recursive: true });
 mkdirSync('packaging/aur', { recursive: true });
 rmSync('.release/source', { recursive: true, force: true });
-rmSync('.release/root', { recursive: true, force: true });
 const name = `storm-cli-${version}`;
 const source = resolve('.release/source', name);
-const files = ['storm.mjs', 'lightning.mjs', 'package.json', 'README.md', 'LICENSE', 'LICENSE.tempest', 'install.sh', 'bin/storm', 'man/storm.1', 'docs/preview.png'];
+const files = ['storm.mjs', 'lightning.mjs', 'package.json', 'README.md', 'LICENSE', 'LICENSE.tempest', 'man/storm.1', 'docs/preview.png'];
 for (const file of files) {
   const destination = resolve(source, file);
   mkdirSync(dirname(destination), { recursive: true });
   copyFileSync(file, destination);
-  chmodSync(destination, ['storm.mjs', 'install.sh', 'bin/storm'].includes(file) ? 0o755 : 0o644);
+  chmodSync(destination, file === 'storm.mjs' ? 0o755 : 0o644);
 }
 function archive(directory, entry, output) {
   const tar = execFileSync('tar', ['--sort=name', '--mtime=@0', '--owner=0', '--group=0', '--numeric-owner', '--format=ustar', '-cf', '-', '-C', directory, entry], { maxBuffer: 8 * 1024 * 1024 });
@@ -41,7 +40,16 @@ const pkgbuild = [
   'check() {', '  cd "$srcdir/$pkgname-$pkgver"',
   '  node storm.mjs --version', '  node storm.mjs --help > /dev/null', '}', '',
   'package() {', '  cd "$srcdir/$pkgname-$pkgver"',
-  '  sh install.sh --prefix /usr --destdir "$pkgdir"', '}', '',
+  '  install -Dm755 storm.mjs "$pkgdir/usr/share/storm-cli/storm.mjs"',
+  '  install -Dm644 lightning.mjs "$pkgdir/usr/share/storm-cli/lightning.mjs"',
+  '  install -Dm644 package.json "$pkgdir/usr/share/storm-cli/package.json"',
+  '  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/storm-cli/LICENSE"',
+  '  install -Dm644 LICENSE.tempest "$pkgdir/usr/share/licenses/storm-cli/LICENSE.tempest"',
+  '  install -Dm644 README.md "$pkgdir/usr/share/doc/storm-cli/README.md"',
+  '  install -Dm644 docs/preview.png "$pkgdir/usr/share/doc/storm-cli/docs/preview.png"',
+  '  install -Dm644 man/storm.1 "$pkgdir/usr/share/man/man1/storm.1"',
+  '  install -dm755 "$pkgdir/usr/bin"',
+  '  ln -s ../share/storm-cli/storm.mjs "$pkgdir/usr/bin/storm"', '}', '',
 ].join('\n');
 writeFileSync('packaging/aur/PKGBUILD', pkgbuild);
 writeFileSync('packaging/aur/.SRCINFO', [
@@ -53,7 +61,6 @@ writeFileSync('packaging/aur/.SRCINFO', [
 ].join('\n'));
 archive(resolve('packaging'), 'aur', resolve('dist', `${name}-aur.tar.gz`));
 
-execFileSync('sh', ['install.sh', '--prefix', '/usr', '--destdir', resolve('.release/root')], { stdio: 'inherit' });
 const nfpm = await ensureNfpm();
 for (const [packager, filename] of [['deb', `storm-cli_${version}_all.deb`], ['rpm', `${name}.noarch.rpm`], ['archlinux', `${name}-1-any.pkg.tar.zst`]]) {
   execFileSync(nfpm, ['package', '--config', 'packaging/nfpm.yaml', '--packager', packager, '--target', resolve('dist', filename)], { stdio: 'inherit' });

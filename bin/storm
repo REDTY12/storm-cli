@@ -1,4 +1,0 @@
-#!/bin/sh
-set -eu
-storm_bindir=$(CDPATH= cd "$(dirname "$0")" && pwd)
-exec node "$storm_bindir/../share/storm-cli/storm.mjs" "$@"

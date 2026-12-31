@@ -1,6 +1,6 @@
 pkgbase = storm-cli
 	pkgdesc = ASCII rain and branching lightning in your terminal
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://github.com/REDTY12/storm-cli
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = storm-cli
 	depends = nodejs>=22
 	options = !debug
 	options = !strip
-	source = https://github.com/REDTY12/storm-cli/releases/download/v1.0.1/storm-cli-1.0.1.tar.gz
-	sha256sums = 7b5b01196f18f84aa8e7d7f624137381709f2c3442195f4234e31eac6c5b07a5
+	source = https://github.com/REDTY12/storm-cli/releases/download/v1.0.2/storm-cli-1.0.2.tar.gz
+	sha256sums = 8dd91c4786ce56cff9b543ba2884d62b41d95bbcd1835b0a58b0f1b8908217f0
 
 pkgname = storm-cli

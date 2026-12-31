@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { existsSync, lstatSync, mkdtempSync, mkdirSync, readFileSync, readlinkSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,8 +14,7 @@ const extract = (file, destination) => {
   mkdirSync(destination, { recursive: true });
   run('bsdtar', ['-xf', file, '-C', destination]);
 };
-function checkInstallation(prefix, format) {
-  const command = join(prefix, 'bin/storm');
+function checkCommand(command, format) {
   assert.ok(statSync(command).mode & 0o111, `${format}: command is not executable`);
   assert.equal(run(command, ['--version']).trim(), version);
   assert.match(run(command, ['--help']), /--mode/);
@@ -24,6 +23,12 @@ function checkInstallation(prefix, format) {
   assert.doesNotMatch(frame, /[A-Za-z0-9]/);
   const invalid = spawnSync(command, ['--wind', '99'], { encoding: 'utf8' });
   assert.equal(invalid.status, 1, invalid.stderr);
+}
+function checkInstallation(prefix, format) {
+  const command = join(prefix, 'bin/storm');
+  assert.ok(lstatSync(command).isSymbolicLink(), `${format}: command must directly link to the CLI`);
+  assert.equal(readlinkSync(command), '../share/storm-cli/storm.mjs');
+  checkCommand(command, format);
   for (const file of ['LICENSE', 'LICENSE.tempest']) assert.ok(existsSync(join(prefix, 'share/licenses/storm-cli', file)));
   assert.ok(existsSync(join(prefix, 'share/man/man1/storm.1')));
   console.log(`PASS ${format}: version, help, plain frame, argument errors, permissions and licenses`);
@@ -36,9 +41,13 @@ try {
   const source = join(temporary, 'source');
   extract(resolve('dist', `storm-cli-${version}.tar.gz`), source);
   const archiveRoot = join(source, `storm-cli-${version}`);
-  const prefix = join(temporary, 'local');
-  run('sh', [join(archiveRoot, 'install.sh'), '--prefix', prefix]);
-  checkInstallation(prefix, 'universal archive');
+  const sourceFiles = run('bsdtar', ['-tf', resolve('dist', `storm-cli-${version}.tar.gz`)]).trim().split('\n');
+  assert.ok(sourceFiles.every(file => !/\.(sh|py)$/.test(file)));
+  assert.ok(!existsSync(join(archiveRoot, 'install.sh')));
+  assert.ok(!existsSync(join(archiveRoot, 'bin/storm')));
+  for (const license of ['LICENSE', 'LICENSE.tempest']) assert.ok(existsSync(join(archiveRoot, license)));
+  checkCommand(join(archiveRoot, 'storm.mjs'), 'universal archive');
+  console.log('PASS universal archive: direct launch, no installer or shell/Python helpers');
 
   const debParts = join(temporary, 'deb-parts');
   extract(resolve('dist', `storm-cli_${version}_all.deb`), debParts);
@@ -50,6 +59,7 @@ try {
   const controlRoot = join(temporary, 'deb-control');
   extract(join(debParts, debControl), controlRoot);
   const control = readFileSync(join(controlRoot, 'control'), 'utf8');
+  for (const hook of ['preinst', 'postinst', 'prerm', 'postrm']) assert.ok(!existsSync(join(controlRoot, hook)));
   assert.match(control, /Architecture: all/);
   assert.match(control, /Depends: nodejs \(>=\s*22\)/);
   checkInstallation(join(debRoot, 'usr'), 'Debian/Ubuntu .deb');
@@ -61,6 +71,7 @@ try {
   const archRoot = join(temporary, 'arch-root');
   extract(archArchive, archRoot);
   const pkginfo = readFileSync(join(archRoot, '.PKGINFO'), 'utf8');
+  assert.ok(!existsSync(join(archRoot, '.INSTALL')));
   assert.match(pkginfo, /^pkgname = storm-cli$/m);
   assert.ok(pkginfo.includes(`pkgver = ${version}-1`));
   assert.match(pkginfo, /^arch = any$/m);
