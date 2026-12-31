@@ -1,0 +1,7 @@
+reports/
+node_modules/
+dist/
+.release/
+.serena/
+TRACKER.md
+*.pkg.tar.zst

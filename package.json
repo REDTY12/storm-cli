@@ -1,0 +1,21 @@
+{
+  "name": "storm-cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ASCII rain and storms in your terminal, with no dependencies.",
+  "license": "MIT",
+  "author": "REDTY12",
+  "repository": { "type": "git", "url": "https://github.com/REDTY12/storm-cli.git" },
+  "homepage": "https://github.com/REDTY12/storm-cli",
+  "bugs": { "url": "https://github.com/REDTY12/storm-cli/issues" },
+  "keywords": ["terminal", "ascii", "rain", "lightning", "storm", "cli"],
+  "bin": { "storm": "./storm.mjs" },
+  "scripts": {
+    "start": "node storm.mjs",
+    "test": "node --test",
+    "release:build": "node scripts/build-release.mjs",
+    "release:check": "node scripts/check-packages.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

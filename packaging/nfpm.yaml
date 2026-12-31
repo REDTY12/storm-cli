@@ -1,0 +1,44 @@
+name: storm-cli
+arch: all
+platform: linux
+version: ${STORM_VERSION}
+release: 1
+section: games
+priority: optional
+maintainer: REDTY12 <154967456+REDTY12@users.noreply.github.com>
+description: ASCII rain and branching lightning in your terminal.
+homepage: https://github.com/REDTY12/storm-cli
+license: MIT
+overrides:
+  deb:
+    depends:
+      - nodejs (>= 22)
+  rpm:
+    depends:
+      - nodejs >= 22
+deb:
+  compression: gzip
+rpm:
+  arch: noarch
+  compression: gzip
+contents:
+  - src: .release/root/usr/bin/storm
+    dst: /usr/bin/storm
+    file_info:
+      mode: 0755
+  - src: .release/root/usr/share/storm-cli/storm.mjs
+    dst: /usr/share/storm-cli/storm.mjs
+  - src: .release/root/usr/share/storm-cli/lightning.mjs
+    dst: /usr/share/storm-cli/lightning.mjs
+  - src: .release/root/usr/share/storm-cli/package.json
+    dst: /usr/share/storm-cli/package.json
+  - src: LICENSE
+    dst: /usr/share/licenses/storm-cli/LICENSE
+  - src: LICENSE.tempest
+    dst: /usr/share/licenses/storm-cli/LICENSE.tempest
+  - src: README.md
+    dst: /usr/share/doc/storm-cli/README.md
+  - src: docs/preview.png
+    dst: /usr/share/doc/storm-cli/docs/preview.png
+  - src: man/storm.1
+    dst: /usr/share/man/man1/storm.1

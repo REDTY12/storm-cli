@@ -1,0 +1,23 @@
+# Maintainer: REDTY12 <154967456+REDTY12@users.noreply.github.com>
+pkgname=storm-cli
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='ASCII rain and branching lightning in your terminal'
+arch=('any')
+url='https://github.com/REDTY12/storm-cli'
+license=('MIT')
+depends=('nodejs>=22')
+options=('!debug' '!strip')
+source=("https://github.com/REDTY12/storm-cli/releases/download/v1.0.0/storm-cli-1.0.0.tar.gz")
+sha256sums=('cadfe14611d675a373cbf8819ee72f54303661ed3bfddfb2064a360bba403476')
+
+check() {
+  cd "$srcdir/$pkgname-$pkgver"
+  node storm.mjs --version
+  node storm.mjs --help > /dev/null
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  sh install.sh --prefix /usr --destdir "$pkgdir"
+}

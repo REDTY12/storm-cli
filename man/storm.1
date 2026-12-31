@@ -1,0 +1,49 @@
+.TH STORM 1 "December 2026" "storm-cli 1.0.0" "User Commands"
+.SH NAME
+storm \- ASCII rain and lightning in your terminal
+.SH SYNOPSIS
+.B storm
+.RI [ options ]
+.SH DESCRIPTION
+Storm draws a quiet rain scene with branching lightning, gradual channel growth,
+fading and repeat strikes. It uses no audio and displays no status overlay.
+An interactive terminal is animated; redirected output receives one plain frame.
+.SH OPTIONS
+.TP
+.BI "--mode " "drizzle|rain|storm"
+Weather preset. Default: storm.
+.TP
+.BI "--intensity " "1..10"
+Rain intensity.
+.TP
+.BI "--wind " "-3..3"
+Wind direction and strength.
+.TP
+.BI "--duration " SECONDS
+Stop after this many seconds, including time spent paused.
+.TP
+.B --no-color
+Disable colors.
+.TP
+.B --no-flash
+Disable lightning.
+.TP
+.B -h, --help
+Print help.
+.TP
+.B -v, --version
+Print the version.
+.SH KEYS
+q or Ctrl+C quits. Space pauses. Plus and minus change rain intensity.
+Left and right arrows change wind.
+.SH ENVIRONMENT
+.B NO_COLOR
+disables colors. With
+.B TERM=dumb
+one still frame is printed.
+.SH REQUIREMENTS
+Node.js 22 or later. A terminal with true-color support gives the best result.
+.SH AUTHORS
+REDTY12. Branch geometry adapted from Tempest by Feeeeddmmmeee (MIT).
+.SH HOMEPAGE
+https://github.com/REDTY12/storm-cli

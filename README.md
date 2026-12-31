@@ -1,0 +1,89 @@
+# Storm CLI
+
+ASCII rain and branching lightning in your terminal. Quiet rain, a cold blue palette, gradual lightning growth, fading and repeat strikes. No sound, clouds or status overlay.
+
+![Storm CLI preview](docs/preview.png)
+
+Requires **Node.js 22+**. No npm dependencies. The same JavaScript runs on x86_64, ARM64 and other architectures supported by Node.js.
+
+## Install
+
+Download packages from [GitHub Releases](https://github.com/REDTY12/storm-cli/releases/latest).
+
+### Debian, Ubuntu and Linux Mint
+
+```sh
+sudo apt install ./storm-cli_1.0.0_all.deb
+storm
+```
+
+### Fedora and other RPM distributions
+
+```sh
+sudo dnf install ./storm-cli-1.0.0.noarch.rpm
+storm
+```
+
+Packages declare a dependency on Node.js 22+. If your distribution ships an older Node.js, install a supported version first and use the universal archive below.
+
+### Arch Linux and derivatives
+
+The PKGBUILD and `.SRCINFO` are included in every release. Build locally:
+
+```sh
+git clone https://github.com/REDTY12/storm-cli.git
+cd storm-cli/packaging/aur
+makepkg -si
+storm
+```
+
+### Universal Linux installation
+
+Works on other distributions with Node.js 22+, including installations using a user-managed Node.js version. No administrator access needed:
+
+```sh
+tar -xzf storm-cli-1.0.0.tar.gz
+cd storm-cli-1.0.0
+sh install.sh --prefix "$HOME/.local"
+"$HOME/.local/bin/storm"
+```
+
+Add `$HOME/.local/bin` to your `PATH` to run `storm` directly. For a system installation use `sudo sh install.sh --prefix /usr/local`.
+
+Release files include `SHA256SUMS`. After downloading it alongside your package, verify with `sha256sum --ignore-missing --check SHA256SUMS`.
+
+## Use
+
+```sh
+storm
+storm --mode drizzle
+storm --mode rain --intensity 6 --wind -2
+storm --duration 60
+storm --no-color --no-flash
+storm --help
+storm --version
+```
+
+| Key | Action |
+| --- | --- |
+| `q` / `Ctrl+C` | Quit |
+| Space | Pause / resume |
+| `+` / `-` | Rain intensity |
+| Left / right | Wind |
+
+`--intensity` accepts integers 1–10; `--wind` accepts integers −3–3. Duration includes time spent paused. Lightning appears in storm mode; `--no-flash` disables it. `NO_COLOR` disables colors. Redirecting output or using `TERM=dumb` prints one plain still frame. The terminal screen and input mode are restored on exit.
+
+## Development and packaging
+
+```sh
+node storm.mjs
+npm test
+npm run release:build
+npm run release:check
+```
+
+Packaging requires Linux, GNU tar and libarchive's `bsdtar`. The builder downloads a pinned, SHA-256-verified nFPM binary for creating DEB/RPM packages. It creates release archives, packages, checksums and AUR metadata in `dist/` and `packaging/aur/`. Package checks extract all formats and exercise the installed command in a temporary prefix. Tags named `vX.Y.Z` trigger the GitHub release workflow.
+
+## License and credits
+
+MIT; see [LICENSE](LICENSE). Branch generation and brightness falloff are adapted from [Tempest](https://github.com/Feeeeddmmmeee/tempest) by Feeeeddmmmeee. Its copyright and MIT license are preserved in [LICENSE.tempest](LICENSE.tempest).
